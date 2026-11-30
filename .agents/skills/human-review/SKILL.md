@@ -3,26 +3,9 @@ name: human-review
 description: Tells you how to review code and decide which items need human review (uses hunk cli tool)
 ---
 
-The review will be done using a hunk session, see skill hunk-review for interacting with hunk, this may be done against a PR in azure devops or just against code on the local branch, if unsure from the prompt ask for clarity from the user
+The review will be done using a hunk session, see skill hunk-review for interacting with hunk
 
-Review has two parts
-
-1. A standard review using the code-review skill.
-2. A "human review" pass that notes which files a person needs to look at.
-
-## Setup
-
-- Use the skill `azure-devops` to connect to Azure DevOps.
-- Identify the PR from the user's URL or org/project/repo/PR id. Get the source and target branches from `pullRequests/{id}` and the changed files from `pullRequests/{id}/iterations/{n}/changes`.
-- Diff against the merge-base of the source and target branches, not the whole branch history.
-
-## Part 1: standard review
-
-Use the skill `code-review` to do a normal review. Any comments will be later added to a hunk session as notes.
-
-## Part 2: human-review pass
-
-Use a **different** sub agent from part 1. This agent must NOT post PR comments. It only marks files locally and returns a summary.
+do NOT post PR comments. It only marks files locally and returns a summary.
 Return a list of all files which need to be reviewed by a human.
 
 ### Get the branch

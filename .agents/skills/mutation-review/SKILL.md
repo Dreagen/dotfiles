@@ -31,7 +31,8 @@ so the same run can be re-checked after tests are added. The worktree only sees 
 3. Return to the caller:
    - the full `summary.md` output (totals + each undetected mutant with file, line, original code, mutation),
    - the **worktree path/name**,
-   - a short triage of each undetected mutant (see below). Do not write or edit tests.
+   - a short triage of each undetected mutant (see below). Do not write or edit tests,
+   - a closing reminder to the user that the worktree is long-lived and should be cleaned up once it is no longer needed (see Cleanup), including the exact command: `git worktree remove --force <worktree-path>`.
 
 ## Triage guidance
 - **NO COVERAGE**: no test executes that code at all. Highest priority; a test is missing.
@@ -57,6 +58,8 @@ reports: previously undetected mutants that are now killed, still undetected, ne
 could not be re-tested (source lines moved). Return that report to the caller.
 
 ## Cleanup
+Always end your report (after both the run and verify phases) by telling the user the worktree remains and should be removed once they no longer need it. Do not remove it yourself unless asked.
+
 When the user is done: `git worktree remove --force <worktree-path>`. Results live in
 `<worktree>/StrykerOutput/` (`current/`, `previous/`, `summary.md`, per-project `*.log`).
 
