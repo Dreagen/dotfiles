@@ -1,8 +1,9 @@
 ---
 name: spec-review
-description: "Review the code changes against the Spec (does the code match what the originating issue/spec asked for?)
+description: Review the code changes against the Spec (does the code match what the originating issue/spec asked for?)
 ---
-- **Spec**: does the code faithfully implement the originating issue / spec?
+
+Does the code faithfully implement the originating issue / spec?
 
 ### 1. Identify the spec source
 
@@ -13,7 +14,7 @@ Look for the originating spec, in this order:
 3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
 4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
 
-**When running in this agent consider these, if using a sub agent ensure to include this in the prompt:
+When running in this agent consider these, if using a sub agent ensure to include this in the prompt:
 
 - The diff command and commit list.
 - The path or fetched contents of the spec.

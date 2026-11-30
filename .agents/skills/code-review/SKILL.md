@@ -2,16 +2,13 @@
 name: code-review
 description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along many potential axes, Runs all reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
 ---
-Using the ask user questions tool confirm which of the availble review types should be included in this review, the options are the following:
+Before starting a review, use `ask_user_question` to ask which review types to include. Allow multiple selections. For each selected review type, use its corresponding skill; do not run review types the user did not select.
 
-- Standards Review
-    - Default to on and use the `standards-review` skill
-- Spec Review
-    - Default to on and use the `spec-review` skill
-- Human Review
-    - Default to off and use the `human-review` skill
-- Mutation Review
-    - Default to off and use the `mutation-review` skill
+Options:
+- Standards Review — recommended by default; use the `standards-review` skill.
+- Spec Review — recommended by default; use the `spec-review` skill.
+- Human Review — not recommended by default; use the `human-review` skill.
+- Mutation Review — not recommended by default; use the `mutation-review` skill.
 
 The review can be done using a hunk session if it exists, see skill hunk-review for interacting with hunk, this may also be done against a PR in azure devops or just against code on the local branch, if unsure from the prompt ask for clarity from the user
 when reviewing a PR in azure, use the `azure-devops` skill.

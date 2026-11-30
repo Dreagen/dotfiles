@@ -1,6 +1,6 @@
 ---
 name: standards-review
-description: "Review code changes against the coding standards (does the code follow this repo's documented coding standards?)
+description: Review code changes against the coding standards (does the code follow this repo's documented coding standards?)
 ---
 
 **Standards**: does the code conform to this repo's documented coding standards?
