@@ -1,5 +1,5 @@
 function ffind
-    set -l dir (find ~/ -type d -print | fzf)
+    set -l dir (fd --type d --hidden --exclude .git --exclude node_modules --exclude .cache --exclude bin --exclude obj . ~ | fzf)
     test -z "$dir"; and return
 
     cd $dir
