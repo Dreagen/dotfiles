@@ -35,6 +35,9 @@ Present the findings under a logical title, verbatim or lightly cleaned. Do **no
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
+Check for an existing hunk session, if it exists update it with only the files needed for human review plus any that have comments from the other reviews,
+if it doesn't exist ask the user if they want to create a hunk session and then update it as above.
+
 ## Why many axes
 
 A change can pass one axis and fail the other:

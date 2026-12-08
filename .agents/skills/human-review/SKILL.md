@@ -3,8 +3,6 @@ name: human-review
 description: Tells you how to review code and decide which items need human review (uses hunk cli tool)
 ---
 
-The review will be done using a hunk session, see skill hunk-review for interacting with hunk
-
 do NOT post PR comments. It only marks files locally and returns a summary.
 Return a list of all files which need to be reviewed by a human.
 
@@ -28,17 +26,11 @@ Exclude:
 - Boilerplate that follows an existing pattern in the repo (DTOs, standard DI registration, simple endpoint wiring).
 - Generated code, EF designer and snapshot files.
 - Pure renames or moves, and formatting-only changes.
-- Simple changes that are clearly correct (constants, typos, trivial config).
+- Simple changes that are clearly correct.
 
 Order the list by importance and keep it short.
 
 ### Report
 
 Return a summary table to the user with: file, reason, risk (high/medium/low).
-
-Create a hunk session with all the files needed for human review plus any that have comments from the standard review,
-add the comments from the standard review as agent notes in the hunk session and output the command needed to review the hunk session. This should have the diffs of the files agaisnt the root of the changes, 
-if we were using git diff instead of hunk an example would be something like:
-
-`git diff origin/main...HEAD -- path/to/File1.cs path/to/File2.cs`
 
