@@ -1,6 +1,6 @@
 ---
 name: human-review
-description: Tells you how to review code and decide which items need human review (uses hunk cli tool)
+description: Tells you how to review code and decide which items need human review
 ---
 
 do NOT post PR comments. It only marks files locally and returns a summary.
