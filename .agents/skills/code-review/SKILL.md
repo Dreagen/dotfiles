@@ -7,6 +7,7 @@ Before starting a review, use `ask_user_question` to ask which review types to i
 Options:
 - Standards Review — recommended by default; use the `standards-review` skill.
 - Spec Review — recommended by default; use the `spec-review` skill.
+- Security Review — recommended by default; use the `security-review` skill.
 - Human Review — not recommended by default; use the `human-review` skill.
 - Mutation Review — not recommended by default; use the `mutation-review` skill.
 
@@ -35,7 +36,7 @@ Present the findings under a logical title, verbatim or lightly cleaned. Do **no
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
-Check for an existing hunk session, if it exists update it with only the files needed for human review plus any that have comments from the other reviews,
+Check for an existing hunk session, if it exists update it with only the files needed for human review plus any that have comments from the other reviews, ensure it's clear in each comment which reviewer the comment came from,
 if it doesn't exist ask the user if they want to create a hunk session and then update it as above.
 
 ## Why many axes

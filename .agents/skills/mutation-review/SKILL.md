@@ -63,6 +63,10 @@ Always end your report (after both the run and verify phases) by telling the use
 When the user is done: `git worktree remove --force <worktree-path>`. Results live in
 `<worktree>/StrykerOutput/` (`current/`, `previous/`, `summary.md`, per-project `*.log`).
 
+Report the location of the summary.md file so a user can easily open it.
+
+If you are actived inside a subagent ensure the main agent reports the need to cleanup the worktree and the location of the summary.
+
 ## Notes / gotchas
 - Stryker's own `--since` does not work inside a worktree, hence the line ranges computed by
   `scripts/mutation.cs`.
